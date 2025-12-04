@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal AI Knowledge Assistant – UI Prototype</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons (optional, purely for visuals) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      :root {
+        --bg: #050816;
+        --bg-alt: #0b1020;
+        --accent-1: #6366f1;
+        --accent-2: #ec4899;
+        --accent-3: #22c55e;
+        --accent-soft: rgba(99, 102, 241, 0.15);
+        --text-main: #f9fafb;
+        --text-muted: #9ca3af;
+        --border-subtle: rgba(148, 163, 184, 0.35);
+        --glass: rgba(15, 23, 42, 0.85);
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-pill: 999px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        color: var(--text-main);
+        background: radial-gradient(circle at 0% 0%, #1f2933 0, #020617 45%, #020617 100%);
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 10% 20%, rgba(94, 234, 212, 0.25), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(129, 140, 248, 0.25), transparent 55%),
+          radial-gradient(circle at 0% 100%, rgba(244, 114, 182, 0.25), transparent 55%);
+        opacity: 0.9;
+        z-index: -1;
+      }
+
+      #root {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 18px;
+      }
+
+      .login-shell {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 460px;
+        border-radius: 28px;
+        padding: 26px 26px 22px;
+        background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.28), transparent 55%),
+          rgba(15, 23, 42, 0.98);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        box-shadow:
+          0 24px 80px rgba(15, 23, 42, 0.95),
+          0 0 0 1px rgba(15, 23, 42, 0.9);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background:
+          radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.4), transparent 55%),
+          radial-gradient(circle at 100% 0, rgba(236, 72, 153, 0.35), transparent 60%);
+        mix-blend-mode: soft-light;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .login-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .login-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        border: 1px solid rgba(129, 140, 248, 0.9);
+        color: #c7d2fe;
+        background: rgba(15, 23, 42, 0.95);
+      }
+
+      .login-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin: 4px 0 0;
+      }
+
+      .login-title span {
+        background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #f9a8d4);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .login-subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 4px 0 0;
+      }
+
+      .login-form {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .login-label {
+        font-size: 11px;
+        color: #e5e7eb;
+        margin-bottom: 3px;
+      }
+
+      .login-input {
+        width: 100%;
+        border-radius: 999px;
+        border: 1px solid rgba(55, 65, 81, 0.95);
+        background: rgba(15, 23, 42, 0.96);
+        padding: 8px 12px;
+        color: #e5e7eb;
+        font-size: 12px;
+        outline: none;
+      }
+
+      .login-input::placeholder {
+        color: #6b7280;
+      }
+
+      .login-select {
+        width: 100%;
+        border-radius: 999px;
+        border: 1px solid rgba(55, 65, 81, 0.95);
+        background: rgba(15, 23, 42, 0.96);
+        padding: 7px 11px;
+        color: #e5e7eb;
+        font-size: 12px;
+        outline: none;
+      }
+
+      .login-button {
+        margin-top: 4px;
+        width: 100%;
+        border-radius: 999px;
+        border: 1px solid rgba(191, 219, 254, 0.9);
+        background: linear-gradient(120deg, #4f46e5, #6366f1, #ec4899);
+        color: white;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 9px 14px;
+        cursor: pointer;
+        box-shadow:
+          0 0 0 1px rgba(30, 64, 175, 0.9),
+          0 16px 30px rgba(15, 23, 42, 0.95);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .login-button:hover {
+        transform: translateY(-1px);
+        box-shadow:
+          0 0 0 1px rgba(59, 130, 246, 1),
+          0 20px 40px rgba(15, 23, 42, 0.98);
+      }
+
+      .login-footer {
+        margin-top: 6px;
+        font-size: 10px;
+        color: #9ca3af;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .login-footer span strong {
+        color: #e5e7eb;
+      }
+
+      .app-shell {
+        width: 100%;
+        max-width: 1240px;
+        border-radius: 28px;
+        background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.16), transparent 50%),
+          linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.94));
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        box-shadow:
+          0 22px 80px rgba(15, 23, 42, 0.9),
+          0 0 0 1px rgba(15, 23, 42, 0.65);
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .app-shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, rgba(94, 234, 212, 0.18), transparent 30%, transparent 70%,
+            rgba(244, 114, 182, 0.18));
+        mix-blend-mode: soft-light;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .sidebar {
+        position: relative;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.98));
+        border-right: 1px solid rgba(148, 163, 184, 0.5);
+        padding: 18px 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        z-index: 1;
+      }
+
+      .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .logo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.55), transparent 55%),
+          rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(191, 219, 254, 0.55);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.9);
+      }
+
+      .logo-orb {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: conic-gradient(
+          from 160deg,
+          #a855f7,
+          #6366f1,
+          #22d3ee,
+          #f97316,
+          #ec4899,
+          #a855f7
+        );
+        box-shadow:
+          0 0 0 1px rgba(248, 250, 252, 0.9),
+          0 0 18px rgba(129, 140, 248, 0.8);
+      }
+
+      .logo-text-main {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #e5e7eb;
+      }
+
+      .logo-text-sub {
+        font-size: 10px;
+        color: #a5b4fc;
+      }
+
+      .spark-badge {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #a5b4fc;
+        border: 1px dashed rgba(129, 140, 248, 0.6);
+        background: radial-gradient(circle at 0 0, rgba(79, 70, 229, 0.35), transparent 60%),
+          rgba(15, 23, 42, 0.95);
+      }
+
+      .sidebar-section-title {
+        margin: 4px 0 6px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .nav-pill {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 9px;
+        border-radius: 11px;
+        font-size: 13px;
+        color: #e5e7eb;
+        border: 1px solid transparent;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.18s ease-out;
+      }
+
+      .nav-pill-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        background: rgba(15, 23, 42, 0.9);
+        color: #c4b5fd;
+      }
+
+      .nav-pill-label {
+        flex: 1;
+        text-align: left;
+      }
+
+      .nav-pill-kbd {
+        font-size: 10px;
+        color: #6b7280;
+        border-radius: 999px;
+        padding: 2px 6px;
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        background: rgba(15, 23, 42, 0.95);
+      }
+
+      .nav-pill.active {
+        background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.45), transparent 55%),
+          linear-gradient(90deg, rgba(15, 23, 42, 0.98), rgba(30, 64, 175, 0.9));
+        border-color: rgba(191, 219, 254, 0.7);
+        box-shadow:
+          0 0 0 1px rgba(30, 64, 175, 0.9),
+          0 18px 30px rgba(15, 23, 42, 0.95);
+        transform: translateY(-1px);
+      }
+
+      .nav-pill:not(.active):hover {
+        background: rgba(15, 23, 42, 0.95);
+        border-color: rgba(75, 85, 99, 0.9);
+      }
+
+      .source-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .source-chip {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        background: rgba(15, 23, 42, 0.9);
+        color: #e5e7eb;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .source-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #22c55e, #4ade80);
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid rgba(51, 65, 85, 0.9);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .sidebar-meter {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.85);
+        overflow: hidden;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+      }
+
+      .sidebar-meter-fill {
+        width: 62%;
+        height: 100%;
+        background: linear-gradient(90deg, #22c55e, #a3e635, #fbbf24);
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+      }
+
+      .sidebar-footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .sidebar-avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.9);
+        background: radial-gradient(circle at 30% 20%, #f97316, #ec4899 45%, #6366f1 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: #f9fafb;
+      }
+
+      .sidebar-status-pill {
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 10px;
+        border: 1px solid rgba(52, 211, 153, 0.8);
+        background: rgba(5, 46, 22, 0.8);
+        color: #a7f3d0;
+      }
+
+      .main {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 18px 20px 16px 18px;
+        gap: 14px;
+      }
+
+      .main-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .main-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .headline-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .headline-row h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .headline-gradient {
+        background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #f9a8d4, #22d3ee);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow:
+          0 0 0 0 rgba(34, 197, 94, 0.7),
+          0 0 8px rgba(34, 197, 94, 0.9);
+        position: relative;
+      }
+
+      .pulse-dot::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: inherit;
+        border: 1px solid rgba(34, 197, 94, 0.6);
+        animation: pulse 1.8s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.7);
+          opacity: 0;
+        }
+      }
+
+      .headline-sub {
+        margin: 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .main-header-cta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .primary-btn,
+      .ghost-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: var(--radius-pill);
+        padding: 7px 14px;
+        font-size: 12px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.16s ease-out;
+        background: transparent;
+        color: var(--text-main);
+      }
+
+      .primary-btn {
+        background: linear-gradient(120deg, #4f46e5, #6366f1, #ec4899);
+        border-color: rgba(191, 219, 254, 0.9);
+        box-shadow:
+          0 0 0 1px rgba(30, 64, 175, 0.9),
+          0 14px 26px rgba(15, 23, 42, 0.9);
+      }
+
+      .primary-btn:hover {
+        transform: translateY(-1px) translateZ(0);
+        box-shadow:
+          0 0 0 1px rgba(59, 130, 246, 1),
+          0 18px 40px rgba(15, 23, 42, 0.95);
+      }
+
+      .ghost-btn {
+        border-color: rgba(75, 85, 99, 0.9);
+        background: rgba(15, 23, 42, 0.95);
+        color: #e5e7eb;
+      }
+
+      .ghost-btn:hover {
+        border-color: rgba(148, 163, 184, 0.9);
+        background: rgba(15, 23, 42, 1);
+      }
+
+      .avatar-stack {
+        display: flex;
+        align-items: center;
+      }
+
+      .avatar-circle {
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.95);
+        background: radial-gradient(circle at 20% 0, #facc15, #f97316, #ec4899);
+        box-shadow: 0 0 0 1px rgba(249, 250, 251, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        margin-left: -8px;
+      }
+
+      .avatar-circle:first-child {
+        margin-left: 0;
+      }
+
+      .avatar-label {
+        margin-left: 8px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .tabs-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .tab-pill {
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 11px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: rgba(15, 23, 42, 0.95);
+        color: #9ca3af;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.16s ease-out;
+      }
+
+      .tab-pill.active {
+        background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.5), transparent 60%),
+          linear-gradient(90deg, rgba(15, 23, 42, 1), rgba(37, 99, 235, 1));
+        border-color: rgba(191, 219, 254, 0.9);
+        color: #eff6ff;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.9);
+      }
+
+      .tab-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #38bdf8;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+        gap: 14px;
+        height: calc(100% - 70px);
+        margin-top: 6px;
+      }
+
+      .main-grid.single-column {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .chat-panel {
+        border-radius: 20px;
+        background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.28), transparent 55%),
+          radial-gradient(circle at 50% 160%, rgba(236, 72, 153, 0.38), transparent 60%),
+          rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .chat-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(15, 23, 42, 0.4),
+          transparent 30%,
+          transparent 70%,
+          rgba(15, 23, 42, 0.8)
+        );
+        pointer-events: none;
+      }
+
+      .chat-header {
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+        backdrop-filter: blur(14px);
+        background: rgba(15, 23, 42, 0.7);
+        position: relative;
+        z-index: 1;
+      }
+
+      .chat-title {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .chat-title-main {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .chat-title-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .chat-mode-pill {
+        border-radius: var(--radius-pill);
+        padding: 4px 10px;
+        font-size: 10px;
+        border: 1px solid rgba(191, 219, 254, 0.7);
+        background: rgba(15, 23, 42, 0.9);
+        color: #dbeafe;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .chat-body {
+        flex: 1;
+        padding: 12px 14px;
+        overflow-y: auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .chat-message {
+        max-width: 82%;
+        padding: 9px 11px;
+        border-radius: 14px;
+        margin-bottom: 9px;
+        font-size: 13px;
+        line-height: 1.45;
+        display: inline-flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .chat-message.user {
+        margin-left: auto;
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: white;
+        box-shadow:
+          0 0 0 1px rgba(191, 219, 254, 0.8),
+          0 12px 26px rgba(30, 64, 175, 0.9);
+      }
+
+      .chat-message.ai {
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(156, 163, 175, 0.7);
+      }
+
+      .chat-message-avatar {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+      }
+
+      .chat-message-avatar.user {
+        background: rgba(15, 23, 42, 0.25);
+        border: 1px solid rgba(191, 219, 254, 0.7);
+      }
+
+      .chat-message-avatar.ai {
+        background: radial-gradient(circle at 30% 10%, #a5b4fc, #6366f1);
+        box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
+      }
+
+      .chat-message-content {
+        flex: 1;
+      }
+
+      .chat-message-meta {
+        margin-top: 4px;
+        font-size: 10px;
+        color: #9ca3af;
+      }
+
+      .chat-input-bar {
+        padding: 10px 12px;
+        border-top: 1px solid rgba(148, 163, 184, 0.4);
+        backdrop-filter: blur(12px);
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.99));
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .chat-input-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .chat-textarea {
+        flex: 1;
+        border-radius: 999px;
+        border: 1px solid rgba(55, 65, 81, 0.95);
+        background: rgba(15, 23, 42, 0.96);
+        padding: 8px 12px;
+        color: #e5e7eb;
+        font-size: 12px;
+        outline: none;
+        resize: none;
+        min-height: 34px;
+        max-height: 72px;
+      }
+
+      .chat-textarea::placeholder {
+        color: #6b7280;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: rgba(15, 23, 42, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9ca3af;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.14s ease-out;
+      }
+
+      .icon-btn.primary {
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        border-color: rgba(191, 219, 254, 0.9);
+        color: white;
+        box-shadow: 0 12px 26px rgba(30, 64, 175, 0.85);
+      }
+
+      .icon-btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(148, 163, 184, 0.95);
+      }
+
+      .chat-input-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10px;
+        color: #6b7280;
+      }
+
+      .highlight-pill {
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.8);
+        background: rgba(15, 23, 42, 0.9);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .highlight-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #a855f7;
+      }
+
+      .side-panel {
+        border-radius: 20px;
+        background: radial-gradient(circle at 110% 0%, rgba(96, 165, 250, 0.35), transparent 55%),
+          radial-gradient(circle at -10% 100%, rgba(34, 197, 94, 0.35), transparent 60%),
+          rgba(15, 23, 42, 0.98);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        padding: 10px 12px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow: hidden;
+      }
+
+      .side-section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #e5e7eb;
+      }
+
+      .side-section-sub {
+        font-size: 10px;
+        color: #9ca3af;
+      }
+
+      .pill-toggle {
+        border-radius: 999px;
+        padding: 3px;
+        border: 1px solid rgba(55, 65, 81, 0.95);
+        background: rgba(15, 23, 42, 0.9);
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .pill-toggle-option {
+        font-size: 10px;
+        padding: 3px 7px;
+        border-radius: 999px;
+        cursor: pointer;
+        color: #9ca3af;
+      }
+
+      .pill-toggle-option.active {
+        background: linear-gradient(120deg, #22c55e, #a3e635);
+        color: #022c22;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .glass-card {
+        border-radius: 15px;
+        padding: 9px 9px 9px;
+        border: 1px solid rgba(148, 163, 184, 0.55);
+        background: rgba(15, 23, 42, 0.85);
+        box-shadow:
+          0 18px 35px rgba(15, 23, 42, 0.95),
+          0 0 0 1px rgba(15, 23, 42, 0.9);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: all 0.16s ease-out;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-2px) translateZ(0);
+        border-color: rgba(191, 219, 254, 0.9);
+        box-shadow:
+          0 20px 40px rgba(15, 23, 42, 0.98),
+          0 0 0 1px rgba(59, 130, 246, 0.65);
+      }
+
+      .glass-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .glass-card-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .glass-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: white;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.9);
+      }
+
+      .glass-icon.gmail {
+        background: linear-gradient(145deg, #f97316, #ef4444);
+      }
+
+      .glass-icon.docs {
+        background: linear-gradient(145deg, #6366f1, #22c55e);
+      }
+
+      .glass-icon.notes {
+        background: linear-gradient(145deg, #ec4899, #a855f7);
+      }
+
+      .glass-icon.git {
+        background: linear-gradient(145deg, #f97316, #facc15);
+      }
+
+      .glass-metric {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .glass-caption {
+        font-size: 10px;
+        color: #9ca3af;
+      }
+
+      .timeline {
+        margin-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .timeline-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 10px;
+        color: #9ca3af;
+      }
+
+      .timeline-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.9);
+        background: radial-gradient(circle at 30% 20%, #e5e7eb, #6b7280);
+        margin-top: 2px;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 2px;
+      }
+
+      .tag-pill {
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        font-size: 10px;
+        color: #e5e7eb;
+      }
+
+      .activity-list {
+        margin-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 10px;
+        color: #9ca3af;
+      }
+
+      .activity-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .activity-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .activity-bar {
+        width: 60px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.95);
+        overflow: hidden;
+      }
+
+      .activity-bar-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+      }
+
+      .side-footer {
+        margin-top: auto;
+        padding-top: 6px;
+        border-top: 1px solid rgba(30, 64, 175, 0.7);
+        font-size: 10px;
+        color: #9ca3af;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .side-footer-pill {
+        border-radius: 999px;
+        padding: 3px 8px;
+        border: 1px solid rgba(129, 140, 248, 0.9);
+        background: rgba(15, 23, 42, 0.9);
+        color: #c7d2fe;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .side-footer-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #22c55e;
+      }
+
+      /* Add Note modal styles */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.98);
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.9);
+        padding: 16px 18px 14px;
+        color: #e5e7eb;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .modal-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .modal-close-btn {
+        border: none;
+        background: transparent;
+        color: #9ca3af;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .modal-label {
+        font-size: 11px;
+        color: #9ca3af;
+        margin-bottom: 4px;
+      }
+
+      .modal-select,
+      .modal-input {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: rgba(15, 23, 42, 0.96);
+        color: #e5e7eb;
+        padding: 6px 9px;
+        font-size: 12px;
+        outline: none;
+      }
+
+      .modal-textarea {
+        width: 100%;
+        min-height: 90px;
+        border-radius: 12px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: rgba(15, 23, 42, 0.96);
+        color: #e5e7eb;
+        padding: 8px 10px;
+        font-size: 12px;
+        outline: none;
+        resize: vertical;
+      }
+
+      .modal-footer {
+        margin-top: 10px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .modal-secondary-btn {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: rgba(15, 23, 42, 0.96);
+        color: #e5e7eb;
+        cursor: pointer;
+      }
+
+      .modal-primary-btn {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(191, 219, 254, 0.9);
+        background: linear-gradient(120deg, #4f46e5, #6366f1);
+        color: #f9fafb;
+        cursor: pointer;
+      }
+
+      .modal-hint {
+        font-size: 10px;
+        color: #6b7280;
+      }
+
+      @media (max-width: 1024px) {
+        #root {
+          padding: 10px;
+        }
+
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .main-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .main-grid {
+          grid-template-columns: 1fr;
+          height: auto;
+          max-height: none;
+        }
+
+        .chat-panel,
+        .side-panel {
+          height: 360px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- React via CDN (no build step required) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      const NEW_TOPIC_VALUE = "__NEW_TOPIC__";
+
+      const INITIAL_MESSAGES = [
+        {
+          id: 1,
+          sender: "ai",
+          text: "Hi, I'm your Personal AI Knowledge Assistant. I connect your PDFs, notes, and docs into one private brain.",
+          meta: "From: onboarding.playbook.pdf • 3 key bullet points",
+        },
+        {
+          id: 2,
+          sender: "user",
+          text: "Summarize my recent learning on neural networks in 3 bullet points.",
+          meta: "You • just now",
+        },
+        {
+          id: 3,
+          sender: "ai",
+          text: "You explored: forward/backward propagation, gradient descent, and overfitting. Want a visual explanation or code examples next?",
+          meta: "Synthesized from: ml-notes.md, deeplearning.pdf • 8 sec",
+        },
+      ];
+
+      const TABS = [
+        { id: "chat", label: "Chat" },
+        { id: "sources", label: "Sources" },
+        { id: "insights", label: "Insights" },
+      ];
+
+      function LoginScreen({ onLogin }) {
+        const [name, setName] = useState("");
+        const [workspace, setWorkspace] = useState("Personal");
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          const trimmed = name.trim();
+          if (!trimmed) return;
+          onLogin({ name: trimmed, workspace });
+        };
+
+        return (
+          <div className="login-shell">
+            <div className="login-card">
+              <div className="login-inner">
+                <div className="login-badge">
+                  <i className="fa-solid fa-bolt" />
+                  Personal AI • Preview
+                </div>
+                <h1 className="login-title">
+                  Welcome to <span>your private knowledge space</span>
+                </h1>
+                <p className="login-subtitle">
+                  Log in locally to start chatting with your documents, notes, and code.
+                </p>
+
+                <form className="login-form" onSubmit={handleSubmit}>
+                  <div>
+                    <div className="login-label">Name</div>
+                    <input
+                      className="login-input"
+                      placeholder="e.g. Bhava"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <div className="login-label">Workspace</div>
+                    <select
+                      className="login-select"
+                      value={workspace}
+                      onChange={(e) => setWorkspace(e.target.value)}
+                    >
+                      <option value="Personal">Personal</option>
+                      <option value="Learning">Learning</option>
+                      <option value="Projects">Projects</option>
+                    </select>
+                  </div>
+
+                  <button className="login-button" type="submit">
+                    <i className="fa-solid fa-right-to-bracket" />
+                    Continue to assistant
+                  </button>
+                </form>
+
+                <div className="login-footer">
+                  <span>
+                    Signed in <strong>locally</strong>. Your knowledge stays on this device.
+                  </span>
+                  <span>
+                    <i className="fa-solid fa-lock" /> Private by design
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      function Sidebar({ activeTab, setActiveTab, user }) {
+        const displayName = (user && user.name) ? user.name : "Guest";
+        const avatarInitial = displayName.charAt(0).toUpperCase();
+
+        return (
+          <aside className="sidebar">
+            <div className="sidebar-header">
+              <div className="logo-pill">
+                <div className="logo-orb" />
+                <div>
+                  <div className="logo-text-main">Personal AI</div>
+                  <div className="logo-text-sub">Knowledge Assistant</div>
+                </div>
+              </div>
+              <div className="spark-badge">
+                <i className="fa-solid fa-bolt" /> Live RAG
+              </div>
+            </div>
+
+            <div>
+              <div className="sidebar-section-title">Workspace</div>
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  className={
+                    "nav-pill" + (activeTab === tab.id ? " active" : "")
+                  }
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  <div className="nav-pill-icon">
+                    {tab.id === "chat" && <i className="fa-solid fa-message" />}
+                    {tab.id === "sources" && <i className="fa-solid fa-folder-tree" />}
+                    {tab.id === "insights" && <i className="fa-solid fa-sparkles" />}
+                  </div>
+                  <div className="nav-pill-label">{tab.label}</div>
+                  {tab.id === "chat" && <span className="nav-pill-kbd">⌘K</span>}
+                </button>
+              ))}
+            </div>
+
+            <div>
+              <div className="sidebar-section-title">Connected sources</div>
+              <div className="source-chips">
+                <div className="source-chip">
+                  <span className="source-dot" />
+                  Gmail
+                </div>
+                <div className="source-chip">
+                  <span className="source-dot" />
+                  PDFs
+                </div>
+                <div className="source-chip">
+                  <span className="source-dot" />
+                  Notes
+                </div>
+                <div className="source-chip">
+                  <span className="source-dot" />
+                  Web Clippings
+                </div>
+              </div>
+            </div>
+
+            <div className="sidebar-footer">
+              <div>
+                <div className="sidebar-footer-row">
+                  <span>Indexing progress</span>
+                  <span>62%</span>
+                </div>
+                <div className="sidebar-meter">
+                  <div className="sidebar-meter-fill" />
+                </div>
+              </div>
+
+              <div className="sidebar-footer-row">
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div className="sidebar-avatar">{avatarInitial}</div>
+                  <div>
+                    <div style={{ fontSize: 11 }}>{displayName}</div>
+                    <div style={{ fontSize: 10, color: "#6b7280" }}>Private space</div>
+                  </div>
+                </div>
+                <span className="sidebar-status-pill">
+                  <span
+                    style={{
+                      width: 6,
+                      height: 6,
+                      borderRadius: 999,
+                      background: "#22c55e",
+                      display: "inline-block",
+                    }}
+                  />
+                  Online
+                </span>
+              </div>
+            </div>
+          </aside>
+        );
+      }
+
+      function ChatPanel({ messages, addMessage }) {
+        const [draft, setDraft] = useState("");
+        const [mode, setMode] = useState("smart");
+
+        const handleSend = () => {
+          const text = draft.trim();
+          if (!text) return;
+
+          addMessage(text);
+          setDraft("");
+        };
+
+        const handleKeyDown = (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            handleSend();
+          }
+          // Shift+Enter will fall through and insert a new line in the textarea
+        };
+
+        return (
+          <section className="chat-panel">
+            <header className="chat-header">
+              <div className="chat-title">
+                <div className="chat-title-main">Ask across all your knowledge</div>
+                <div className="chat-title-sub">
+                  Chat is grounded in your PDFs, notes, mails and more.
+                </div>
+              </div>
+              <div className="chat-mode-pill">
+                <span
+                  style={{
+                    width: 7,
+                    height: 7,
+                    borderRadius: 999,
+                    background:
+                      mode === "smart"
+                        ? "#22c55e"
+                        : "linear-gradient(135deg,#facc15,#fb923c)",
+                  }}
+                />
+                {mode === "smart" ? "Smart synthesis" : "Source explorer"}
+              </div>
+            </header>
+
+            <div className="chat-body">
+              {messages.map((m) => (
+                <div
+                  key={m.id}
+                  className={
+                    "chat-message " + (m.sender === "user" ? "user" : "ai")
+                  }
+                >
+                  <div
+                    className={
+                      "chat-message-avatar " +
+                      (m.sender === "user" ? "user" : "ai")
+                    }
+                  >
+                    {m.sender === "user" ? (
+                      <i className="fa-solid fa-user" />
+                    ) : (
+                      <i className="fa-solid fa-sparkles" />
+                    )}
+                  </div>
+                  <div className="chat-message-content">
+                    <div>{m.text}</div>
+                    {m.meta && <div className="chat-message-meta">{m.meta}</div>}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="chat-input-bar">
+              <div className="chat-input-row">
+                <button
+                  className="icon-btn"
+                  title="Attach from your sources"
+                  type="button"
+                >
+                  <i className="fa-solid fa-paperclip" />
+                </button>
+                <textarea
+                  className="chat-textarea"
+                  placeholder="Ask anything about your documents, notes, or emails…"
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  rows={1}
+                />
+                <button
+                  className="icon-btn primary"
+                  onClick={handleSend}
+                  type="button"
+                >
+                  <i className="fa-solid fa-arrow-up" />
+                </button>
+              </div>
+              <div className="chat-input-meta">
+                <span>
+                  Press <strong>Enter</strong> to send, <strong>Shift + Enter</strong> for a new line •
+                  <span style={{ marginLeft: 4 }}>Responses are private to you.</span>
+                </span>
+                <span className="highlight-pill">
+                  <span className="highlight-dot" />
+                  RAG enabled
+                </span>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function SourcesPanel() {
+        return (
+          <section className="side-panel">
+            <div className="side-section-header">
+              <div>
+                <div>Sources overview</div>
+                <div className="side-section-sub">What your assistant can see</div>
+              </div>
+              <div className="pill-toggle">
+                <div className="pill-toggle-option active">Today</div>
+                <div className="pill-toggle-option">7 days</div>
+              </div>
+            </div>
+
+            <div className="card-grid">
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon gmail">
+                      <i className="fa-solid fa-envelope" />
+                    </div>
+                    <span>Gmail</span>
+                  </div>
+                  <span className="glass-metric">128</span>
+                </div>
+                <div className="glass-caption">Indexed threads</div>
+                <div className="timeline">
+                  <div className="timeline-item">
+                    <div className="timeline-dot" />
+                    <div>
+                      6 new summaries generated from your job search inbox.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon docs">
+                      <i className="fa-solid fa-file-pdf" />
+                    </div>
+                    <span>PDFs</span>
+                  </div>
+                  <span className="glass-metric">42</span>
+                </div>
+                <div className="glass-caption">Research & books</div>
+                <div className="tag-row">
+                  <span className="tag-pill">Deep learning</span>
+                  <span className="tag-pill">Finance</span>
+                  <span className="tag-pill">Health</span>
+                </div>
+              </div>
+
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon notes">
+                      <i className="fa-solid fa-pen" />
+                    </div>
+                    <span>Notes</span>
+                  </div>
+                  <span className="glass-metric">23</span>
+                </div>
+                <div className="glass-caption">Obsidian / Notion style notes</div>
+                <div className="activity-list">
+                  <div className="activity-item">
+                    <div className="activity-label">
+                      <span
+                        style={{
+                          width: 6,
+                          height: 6,
+                          borderRadius: 999,
+                          background: "#22c55e",
+                        }}
+                      />
+                      Atomic ideas
+                    </div>
+                    <div className="activity-bar">
+                      <div
+                        className="activity-bar-fill"
+                        style={{ width: "72%" }}
+                      />
+                    </div>
+                  </div>
+                  <div className="activity-item">
+                    <div className="activity-label">
+                      <span
+                        style={{
+                          width: 6,
+                          height: 6,
+                          borderRadius: 999,
+                          background: "#f97316",
+                        }}
+                      />
+                      Project docs
+                    </div>
+                    <div className="activity-bar">
+                      <div
+                        className="activity-bar-fill"
+                        style={{ width: "48%" }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon git">
+                      <i className="fa-solid fa-code-branch" />
+                    </div>
+                    <span>Code</span>
+                  </div>
+                  <span className="glass-metric">8</span>
+                </div>
+                <div className="glass-caption">Active repositories</div>
+                <div className="timeline">
+                  <div className="timeline-item">
+                    <div className="timeline-dot" />
+                    <div>Last indexed: 12 min ago • personal-ai-knowledge-assistant</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="side-footer">
+              <div>
+                <div>Sync status</div>
+                <div style={{ color: "#c7d2fe" }}>Up to date • background refresh</div>
+              </div>
+              <div className="side-footer-pill">
+                <span className="side-footer-dot" />
+                Next crawl in 14 min
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function InsightsPanel() {
+        return (
+          <section className="side-panel">
+            <div className="side-section-header">
+              <div>
+                <div>Session insights</div>
+                <div className="side-section-sub">
+                  How you're using your second brain today
+                </div>
+              </div>
+              <i className="fa-solid fa-wave-square" style={{ color: "#a5b4fc" }} />
+            </div>
+
+            <div className="card-grid">
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon gmail">
+                      <i className="fa-solid fa-question" />
+                    </div>
+                    <span>Queries</span>
+                  </div>
+                  <span className="glass-metric">17</span>
+                </div>
+                <div className="glass-caption">Questions asked in this session</div>
+                <div className="activity-bar" style={{ marginTop: 4 }}>
+                  <div
+                    className="activity-bar-fill"
+                    style={{ width: "68%" }}
+                  />
+                </div>
+              </div>
+
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon notes">
+                      <i className="fa-solid fa-lightbulb" />
+                    </div>
+                    <span>Insights</span>
+                  </div>
+                  <span className="glass-metric">5</span>
+                </div>
+                <div className="glass-caption">Saved as long-term notes</div>
+                <div className="tag-row">
+                  <span className="tag-pill">Neural nets</span>
+                  <span className="tag-pill">Career</span>
+                </div>
+              </div>
+
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon docs">
+                      <i className="fa-solid fa-magnifying-glass" />
+                    </div>
+                    <span>Recall depth</span>
+                  </div>
+                  <span className="glass-metric">86%</span>
+                </div>
+                <div className="glass-caption">
+                  Queries that used >3 documents of context
+                </div>
+              </div>
+
+              <div className="glass-card">
+                <div className="glass-card-header">
+                  <div className="glass-card-title">
+                    <div className="glass-icon git">
+                      <i className="fa-solid fa-shield" />
+                    </div>
+                    <span>Privacy</span>
+                  </div>
+                  <span className="glass-metric">Local</span>
+                </div>
+                <div className="glass-caption">
+                  Answers are computed from your local vector store.
+                </div>
+              </div>
+            </div>
+
+            <div className="side-footer">
+              <div>
+                <div>Next steps</div>
+                <div style={{ color: "#a5b4fc" }}>
+                  Ask me to plan your ingestion pipeline next.
+                </div>
+              </div>
+              <div className="side-footer-pill">
+                <i className="fa-solid fa-wand-magic-sparkles" />
+                Generate study plan
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function AddNoteModal({ isOpen, onClose, onSave, topics }) {
+        const [mode, setMode] = useState(topics && topics.length ? "existing" : "new");
+        const [selectedTopic, setSelectedTopic] = useState(
+          topics && topics.length ? topics[0] : ""
+        );
+        const [newTopic, setNewTopic] = useState("");
+        const [noteText, setNoteText] = useState("");
+        const [saving, setSaving] = useState(false);
+        const [error, setError] = useState("");
+
+        if (!isOpen) return null;
+
+        const handleTopicChange = (e) => {
+          const value = e.target.value;
+          if (value === NEW_TOPIC_VALUE) {
+            setMode("new");
+          } else {
+            setMode("existing");
+            setSelectedTopic(value);
+          }
+        };
+
+        const handleSave = async () => {
+          setError("");
+          const finalTopic =
+            mode === "new"
+              ? newTopic.trim()
+              : (selectedTopic || (topics && topics[0]) || "");
+
+          if (!finalTopic) {
+            setError("Please choose or enter a note name (e.g., Physics).");
+            return;
+          }
+
+          if (!noteText.trim()) {
+            setError("Please enter some text for your note.");
+            return;
+          }
+
+          try {
+            setSaving(true);
+            await onSave(finalTopic, noteText.trim());
+            setSaving(false);
+            setNewTopic("");
+            setNoteText("");
+          } catch (err) {
+            console.error("Add note error", err);
+            setSaving(false);
+            setError("There was a problem saving your note.");
+          }
+        };
+
+        const canUseExisting = topics && topics.length;
+
+        return (
+          <div className="modal-backdrop">
+            <div className="modal">
+              <div className="modal-header">
+                <div className="modal-title">Add note to your assistant</div>
+                <button className="modal-close-btn" onClick={onClose} type="button">
+                  <i className="fa-solid fa-xmark" />
+                </button>
+              </div>
+
+              <div className="modal-body">
+                <div>
+                  <div className="modal-label">Choose where to store this note</div>
+                  {canUseExisting && (
+                    <select
+                      className="modal-select"
+                      value={mode === "new" ? NEW_TOPIC_VALUE : selectedTopic}
+                      onChange={handleTopicChange}
+                    >
+                      {topics.map((topic) => (
+                        <option key={topic} value={topic}>
+                          {topic}
+                        </option>
+                      ))}
+                      <option value={NEW_TOPIC_VALUE}>+ Add to new note…</option>
+                    </select>
+                  )}
+                  {!canUseExisting && (
+                    <div className="modal-hint">
+                      No notes yet. Create your first one below.
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <div className="modal-label">Note name (e.g., Physics, Chemistry)</div>
+                  <input
+                    className="modal-input"
+                    type="text"
+                    placeholder="Enter a note name"
+                    value={mode === "new" ? newTopic : selectedTopic}
+                    onChange={(e) => {
+                      if (mode === "new") {
+                        setNewTopic(e.target.value);
+                      } else {
+                        setSelectedTopic(e.target.value);
+                      }
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <div className="modal-label">Note content</div>
+                  <textarea
+                    className="modal-textarea"
+                    placeholder="Paste or type your notes here…"
+                    value={noteText}
+                    onChange={(e) => setNoteText(e.target.value)}
+                  />
+                </div>
+
+                {error && (
+                  <div style={{ color: "#f97316", fontSize: 11 }}>{error}</div>
+                )}
+              </div>
+
+              <div className="modal-footer">
+                <button
+                  className="modal-secondary-btn"
+                  onClick={onClose}
+                  type="button"
+                  disabled={saving}
+                >
+                  Cancel
+                </button>
+                <button
+                  className="modal-primary-btn"
+                  onClick={handleSave}
+                  type="button"
+                  disabled={saving}
+                >
+                  {saving ? "Saving…" : "Save note"}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      function App() {
+        const [activeTab, setActiveTab] = useState("chat");
+        const [activePage, setActivePage] = useState("home"); // "home" or "conversation"
+        const [conversations, setConversations] = useState([]);
+        const [currentConversationId, setCurrentConversationId] = useState(null);
+        const [homeDraft, setHomeDraft] = useState("");
+        const [noteTopics, setNoteTopics] = useState([]);
+        const [isAddNoteOpen, setIsAddNoteOpen] = useState(false);
+        const [user, setUser] = useState(null);
+
+        if (!user) {
+          return <LoginScreen onLogin={setUser} />;
+        }
+
+        const sendMessageToConversation = async (conversationId, userText) => {
+          const id = Date.now();
+          const userMsg = {
+            id,
+            sender: "user",
+            text: userText,
+            meta: "You • just now",
+          };
+
+          // Add the user message to the selected conversation immediately
+          setConversations((prev) =>
+            prev.map((conv) =>
+              conv.id === conversationId
+                ? { ...conv, messages: [...conv.messages, userMsg] }
+                : conv
+            )
+          );
+
+          try {
+            const response = await fetch("http://localhost:8000/api/query", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ query: userText }),
+            });
+
+            const data = await response.json();
+
+            const aiMsg = {
+              id: id + 1,
+              sender: "ai",
+              text:
+                data.answer ||
+                "I couldn't find a good answer from your documents.",
+              meta: "From your personal AI assistant",
+            };
+
+            setConversations((prev) =>
+              prev.map((conv) =>
+                conv.id === conversationId
+                  ? { ...conv, messages: [...conv.messages, aiMsg] }
+                  : conv
+              )
+            );
+          } catch (error) {
+            console.error("Chat error", error);
+            const errorMsg = {
+              id: id + 2,
+              sender: "ai",
+              text:
+                "⚠️ There was an error contacting the backend at http://localhost:8000/api/query.",
+              meta: "Check that the personal-ai-backend server is running.",
+            };
+            setConversations((prev) =>
+              prev.map((conv) =>
+                conv.id === conversationId
+                  ? { ...conv, messages: [...conv.messages, errorMsg] }
+                  : conv
+              )
+            );
+          }
+        };
+
+        const startNewConversation = async (initialQuestion) => {
+          const trimmed = (initialQuestion || "").trim();
+          if (!trimmed) return;
+
+          const title = window.prompt(
+            "Give this conversation a title (for example: Physics doubts, Project planning)"
+          );
+          if (!title || !title.trim()) return;
+
+          const convId = Date.now();
+          const baseMessages = [...INITIAL_MESSAGES];
+
+          setConversations((prev) => [
+            ...prev,
+            {
+              id: convId,
+              title: title.trim(),
+              messages: baseMessages,
+            },
+          ]);
+
+          setCurrentConversationId(convId);
+          setActivePage("conversation");
+          setHomeDraft("");
+
+          await sendMessageToConversation(convId, trimmed);
+        };
+
+        const addMessage = async (userText) => {
+          if (!currentConversationId) {
+            // If somehow no active conversation, start a quick untitled one
+            await startNewConversation(userText);
+            return;
+          }
+          await sendMessageToConversation(currentConversationId, userText);
+        };
+
+        const saveNote = async (topic, text) => {
+          const payload = {
+            text,
+            metadata: {
+              title: topic,
+              source: "note",
+              topic,
+            },
+          };
+
+          const response = await fetch("http://localhost:8000/api/ingest", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to save note");
+          }
+
+          // If this is a new topic, add it to the list so user can reuse it
+          setNoteTopics((prev) =>
+            prev.includes(topic) ? prev : [...prev, topic]
+          );
+
+          setIsAddNoteOpen(false);
+        };
+
+        const currentConversation = conversations.find(
+          (c) => c.id === currentConversationId
+        );
+        const chatMessages = currentConversation
+          ? currentConversation.messages
+          : INITIAL_MESSAGES;
+
+        const renderContent = () => {
+          if (activePage === "conversation") {
+            return (
+              <section className="main-grid single-column">
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      marginBottom: 4,
+                    }}
+                  >
+                    <button
+                      className="ghost-btn"
+                      type="button"
+                      onClick={() => setActivePage("home")}
+                    >
+                      <i className="fa-solid fa-house" />
+                      Home
+                    </button>
+                    <div style={{ fontSize: 12, color: "#9ca3af" }}>
+                      {currentConversation ? currentConversation.title : "Conversation"}
+                    </div>
+                  </div>
+                  <ChatPanel messages={chatMessages} addMessage={addMessage} />
+                </div>
+              </section>
+            );
+          }
+
+          // Home page: show overview (sources + insights), and ask-anything bar at bottom
+          return (
+            <>
+              <section className="main-grid">
+                <SourcesPanel />
+                <InsightsPanel />
+              </section>
+
+              <div
+                style={{
+                  marginTop: 8,
+                  paddingTop: 8,
+                  borderTop: "1px solid rgba(148,163,184,0.4)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                {conversations.length > 0 && (
+                  <div style={{ fontSize: 11, color: "#9ca3af" }}>
+                    <div style={{ marginBottom: 4 }}>Previous conversations</div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                      {conversations.map((conv) => (
+                        <button
+                          key={conv.id}
+                          className="ghost-btn"
+                          type="button"
+                          onClick={() => {
+                            setCurrentConversationId(conv.id);
+                            setActivePage("conversation");
+                          }}
+                        >
+                          <i className="fa-solid fa-comments" />
+                          {conv.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    fontSize: 12,
+                  }}
+                >
+                  <input
+                    type="text"
+                    placeholder="Ask anything…"
+                    value={homeDraft}
+                    onChange={(e) => setHomeDraft(e.target.value)}
+                    style={{
+                      flex: 1,
+                      borderRadius: 999,
+                      border: "1px solid rgba(55,65,81,0.9)",
+                      background: "rgba(15,23,42,0.96)",
+                      color: "#e5e7eb",
+                      padding: "8px 12px",
+                      outline: "none",
+                    }}
+                  />
+                  <button
+                    className="primary-btn"
+                    type="button"
+                    onClick={() => startNewConversation(homeDraft)}
+                  >
+                    <i className="fa-solid fa-arrow-up" />
+                    Ask anything
+                  </button>
+                </div>
+              </div>
+            </>
+          );
+        };
+
+        return (
+          <div className="app-shell">
+            <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} user={user} />
+            <main className="main">
+              <header className="main-header">
+                <div className="main-title-group">
+                  <div className="headline-row">
+                    <div className="pulse-dot" />
+                    <h1>
+                      <span className="headline-gradient">
+                        Your knowledge, one conversation away
+                      </span>
+                    </h1>
+                  </div>
+                  <p className="headline-sub">
+                    Chat with your documents, emails, notes, and code as if they were in one
+                    unified brain.
+                  </p>
+                </div>
+
+                <div className="main-header-cta">
+                  <button className="primary-btn" type="button">
+                    <i className="fa-solid fa-bolt" />
+                    New chat session
+                  </button>
+                  <button className="ghost-btn" type="button">
+                    <i className="fa-solid fa-upload" />
+                    Upload PDF
+                  </button>
+                  <button
+                    className="ghost-btn"
+                    type="button"
+                    onClick={() => setIsAddNoteOpen(true)}
+                  >
+                    <i className="fa-solid fa-note-sticky" />
+                    Add note
+                  </button>
+                  <div className="avatar-stack">
+                    <div className="avatar-circle">A</div>
+                    <div className="avatar-circle">I</div>
+                    <div className="avatar-circle">K</div>
+                    <span className="avatar-label">Active in 3 spaces</span>
+                  </div>
+                </div>
+              </header>
+
+              {renderContent()}
+            </main>
+
+            <AddNoteModal
+              isOpen={isAddNoteOpen}
+              onClose={() => setIsAddNoteOpen(false)}
+              onSave={saveNote}
+              topics={noteTopics}
+            />
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

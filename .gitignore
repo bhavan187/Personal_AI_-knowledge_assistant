@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environments
+.env
+.venv
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
